@@ -1,0 +1,87 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  z-index: 999;
+}
+
+.logo {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.nav {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem 2rem;
+    background: #111;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+.nav.active {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: #aaa;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 1001;
+  transition: all 0.3s ease;
+}
+
+.bar {
+  height: 3px;
+  width: 25px;
+  background: white;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Hamburger to "X" animation */
+.menu-toggle.open .top {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.open .middle {
+  opacity: 0;
+}
+
+.menu-toggle.open .bottom {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+.bar {
+  height: 3px;
+  width: 25px;
+  background: white;
+  border-radius: 3px;
+}
